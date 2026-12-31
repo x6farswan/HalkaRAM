@@ -54,7 +54,7 @@ class MainActivity : Activity() {
             .version(BuildConfig.VERSION_CODE)
     }
 
-    private val userServiceConnection = object : ServiceConnection {
+    private val userServiceConnection: ServiceConnection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
             val connectedService = binder?.let { IRamUserService.Stub.asInterface(it) }
             if (connectedService == null) {
